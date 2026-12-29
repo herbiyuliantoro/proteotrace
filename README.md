@@ -117,10 +117,12 @@ analyses for PXD004242 and PXD062541 requires the source exports described in
 | Figure 6A | `analysis_primary_estimand.py` | `plot_fig6_qc_use.py` |
 | Figure 6B, Table S5 | `analysis_tool_visit_curve.py` | `plot_fig6_qc_use.py` |
 | Tables S3 and S4 | `validate_tool.py` | |
+| Table S8 | `analysis_panel_size.py` | |
+| Table S9, margin checks | `analysis_margin_sweep.py` | |
 | Figure S1, Table S6 | `analysis_pxd062541.py` | `plot_figS1_pxd062541.py` |
 | Figure S2, Table S7 | `analysis_individuality.py` | `plot_figS2_individuality.py` |
 | Figure S3, Table S7 | `extract_peptide_ratios.py`, `analysis_genotype_peptides.py` | `plot_figS3_peptides.py` |
-| Checks of the processing fit, score margin and threshold (Supplementary Methods) | `checks/` | |
+| Checks of the processing fit and threshold transfer (Supplementary Methods) | `checks/` | |
 
 The protein-weighting and peptide analyses followed the plan in
 [`docs/EXTENSION_PLAN.md`](docs/EXTENSION_PLAN.md), which was committed before
@@ -135,7 +137,7 @@ their results were computed.
 | `data/` | Protein matrices, sample metadata and analysis results |
 | `analysis_*.py`, `extract_*.py`, `export_*.py`, `validate_tool.py` | Analyses reported in the paper |
 | `plot_*.py`, `figure_data.py`, `proteotrace_style.py` | Figure code |
-| `checks/` | Checks of the processing fit, margin selection and threshold transfer |
+| `checks/` | Checks of the processing fit and threshold transfer |
 | `figures/` | Main and supplementary figures (PDF and PNG) |
 | `docs/` | Tutorial and the extension analysis plan |
 
