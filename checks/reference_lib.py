@@ -12,7 +12,7 @@ import zipfile
 
 import numpy as np
 import pandas as pd
-from scipy.stats import rankdata
+from sklearn.metrics import roc_auc_score
 
 from pathlib import Path
 
@@ -21,12 +21,8 @@ ROOT = str(Path(__file__).resolve().parent.parent)
 
 # ------------------------------------------------------------------ metrics
 def auc(y, s) -> float:
-    """Mann-Whitney AUC with mid-ranks for ties."""
-    y = np.asarray(y, bool)
-    s = np.asarray(s, float)
-    r = rankdata(s)
-    n1, n0 = y.sum(), (~y).sum()
-    return float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+    """AUC from scikit-learn (ties count one half)."""
+    return float(roc_auc_score(np.asarray(y, dtype=int), np.asarray(s, float)))
 
 
 def sens_at_spec(y, s, spec=0.99) -> float:

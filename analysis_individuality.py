@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 import analysis_primary_estimand as PE
 from analysis_pxd004242_layer1 import read_sample_table, select_runs
@@ -75,10 +76,7 @@ def icc(z: np.ndarray, donors: np.ndarray) -> np.ndarray:
 
 # --------------------------------------------------------------- evaluation
 def auc(y, s):
-    from scipy.stats import rankdata
-    r = rankdata(s)
-    n1, n0 = y.sum(), (~y).sum()
-    return float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+    return float(roc_auc_score(np.asarray(y, dtype=int), s))
 
 
 def sens99(y, s):
@@ -231,7 +229,7 @@ def main() -> int:
         print(f"\n{c['name']}: {c['z'].shape[0]} runs, {c['z'].shape[1]} proteins")
         b = PE_corr(c["z"].to_numpy(dtype=float))[c["ii"], c["jj"]]
         ok = np.isfinite(b)
-        print(f"  sanity, unweighted primary AUC on all pairs: {auc(c['same'][ok], b[ok]):.4f}")
+        print(f"  check, unweighted primary AUC on all pairs: {auc(c['same'][ok], b[ok]):.4f}")
         diffs = []
         first = None
         for s in range(N_SPLITS):

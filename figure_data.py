@@ -12,6 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 import analysis_primary_estimand as PE
 from analysis_cross_batch import acquisition, pair_table, read_metadata
@@ -34,11 +35,7 @@ def pxd001064_pairs(root: Path) -> pd.DataFrame:
 
 
 def _auc(labels: np.ndarray, values: np.ndarray) -> float:
-    order = np.argsort(values)
-    ranked = np.empty(len(order), dtype=float)
-    ranked[order] = np.arange(1, len(order) + 1)
-    pos, neg = labels, ~labels
-    return float((ranked[pos].sum() - pos.sum() * (pos.sum() + 1) / 2) / (pos.sum() * neg.sum()))
+    return float(roc_auc_score(np.asarray(labels, dtype=int), values))
 
 
 def pxd001064_modes(root: Path) -> dict[str, object]:
@@ -91,9 +88,7 @@ def pxd001064_illustration(root: Path, n_proteins: int = 14, per_batch: int = 5)
     log_matrix = log_matrix.subtract(log_matrix.median(axis=1), axis=0)
     corrected = log_matrix - log_matrix.groupby(metadata["batch"]).transform("median")
 
-    # Anchor the example on a *representative* same-donor pair: the cross-batch
-    # same-donor pair whose score is closest to the median of that class. The
-    # first pair encountered is often an outlier and would mislead.
+    # Example pair: cross-batch same-donor pair with the median score.
     standardised = (corrected - corrected.mean(axis=0)) / corrected.std(axis=0).replace(0, np.nan)
     scores = standardised.T.corr(min_periods=30)
     candidates = []
@@ -117,9 +112,7 @@ def pxd001064_illustration(root: Path, n_proteins: int = 14, per_batch: int = 5)
     runs += [right] + [r for r in metadata.index[metadata["batch"] == batch_b] if r != right][:per_batch - 1]
     spread = log_matrix.loc[runs].std(axis=0).sort_values(ascending=False)
     proteins = list(spread.index[:n_proteins])
-    # Order rows by their between-batch difference. This is ordering, not
-    # selection: the same proteins are shown, arranged so the block structure
-    # the correction removes is legible.
+    # Rows ordered by between-batch difference (ordering only, no selection).
     block = log_matrix.loc[runs, proteins]
     first = [r for r in runs if metadata.loc[r, "batch"] == batch_a]
     second = [r for r in runs if metadata.loc[r, "batch"] == batch_b]

@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 from analysis_primary_estimand import log_centred, score
 from analysis_pxd004242_layer1 import read_sample_table, select_runs
@@ -29,11 +30,7 @@ TOLERANCE = 5e-4
 
 
 def auc(labels: np.ndarray, values: np.ndarray) -> float:
-    order = np.argsort(values)
-    ranked = np.empty(len(order), dtype=float)
-    ranked[order] = np.arange(1, len(order) + 1)
-    pos, neg = labels, ~labels
-    return float((ranked[pos].sum() - pos.sum() * (pos.sum() + 1) / 2) / (pos.sum() * neg.sum()))
+    return float(roc_auc_score(np.asarray(labels, dtype=int), values))
 
 
 def main() -> int:

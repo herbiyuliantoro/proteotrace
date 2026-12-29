@@ -1,0 +1,257 @@
+{
+  "versions": {
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "statsmodels": "0.15.0"
+  },
+  "auc": [
+    {
+      "set": "PXD001064",
+      "n_pos": 93,
+      "n_neg": 23253,
+      "n_tied_scores": 0,
+      "sklearn": 0.9707425888855132,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.0
+    },
+    {
+      "set": "PXD004242",
+      "n_pos": 666,
+      "n_neg": 41246,
+      "n_tied_scores": 0,
+      "sklearn": 0.9674315856854769,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.0
+    },
+    {
+      "set": "PXD062541",
+      "n_pos": 28,
+      "n_neg": 1512,
+      "n_tied_scores": 0,
+      "sklearn": 0.8918886999244142,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.0
+    },
+    {
+      "set": "ties_0",
+      "n_pos": 70,
+      "n_neg": 902,
+      "n_tied_scores": 567,
+      "sklearn": 0.8587741526765917,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.000142540386442791
+    },
+    {
+      "set": "ties_1",
+      "n_pos": 123,
+      "n_neg": 645,
+      "n_tied_scores": 396,
+      "sklearn": 0.9144450746833048,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 3.1511943026307776e-05
+    },
+    {
+      "set": "ties_2",
+      "n_pos": 323,
+      "n_neg": 541,
+      "n_tied_scores": 804,
+      "sklearn": 0.6474622731668793,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.0005350715050103094
+    },
+    {
+      "set": "ties_3",
+      "n_pos": 388,
+      "n_neg": 1575,
+      "n_tied_scores": 1429,
+      "sklearn": 0.8966077565046637,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 2.127311405664134e-05
+    },
+    {
+      "set": "ties_4",
+      "n_pos": 25,
+      "n_neg": 385,
+      "n_tied_scores": 360,
+      "sklearn": 0.6415584415584416,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.0005194805194804752
+    },
+    {
+      "set": "ties_5",
+      "n_pos": 520,
+      "n_neg": 988,
+      "n_tied_scores": 1090,
+      "sklearn": 0.5827721114917471,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 2.1410775459362874e-05
+    },
+    {
+      "set": "ties_6",
+      "n_pos": 306,
+      "n_neg": 1065,
+      "n_tied_scores": 1311,
+      "sklearn": 0.6156310411488539,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.00048789468839183225
+    },
+    {
+      "set": "ties_7",
+      "n_pos": 2,
+      "n_neg": 55,
+      "n_tied_scores": 2,
+      "sklearn": 0.9045454545454547,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 0.004545454545454408
+    },
+    {
+      "set": "ties_8",
+      "n_pos": 593,
+      "n_neg": 768,
+      "n_tied_scores": 838,
+      "sklearn": 0.9231112106520517,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 2.6349072512643623e-05
+    },
+    {
+      "set": "ties_9",
+      "n_pos": 195,
+      "n_neg": 668,
+      "n_tied_scores": 805,
+      "sklearn": 0.5821779517887303,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 0.0007945647167203473
+    },
+    {
+      "set": "ties_10",
+      "n_pos": 138,
+      "n_neg": 178,
+      "n_tied_scores": 91,
+      "sklearn": 0.6084310372903435,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 2.035499104369176e-05
+    },
+    {
+      "set": "ties_11",
+      "n_pos": 214,
+      "n_neg": 810,
+      "n_tied_scores": 649,
+      "sklearn": 0.5846457828545055,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 4.903657551624807e-05
+    },
+    {
+      "set": "ties_12",
+      "n_pos": 405,
+      "n_neg": 759,
+      "n_tied_scores": 725,
+      "sklearn": 0.8537386749947137,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 5.530343694593043e-05
+    },
+    {
+      "set": "ties_13",
+      "n_pos": 183,
+      "n_neg": 360,
+      "n_tied_scores": 489,
+      "sklearn": 0.5900728597449908,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 0.0022009714632665878
+    },
+    {
+      "set": "ties_14",
+      "n_pos": 550,
+      "n_neg": 1203,
+      "n_tied_scores": 1240,
+      "sklearn": 0.8745719035743974,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 1.1335298118253512e-05
+    },
+    {
+      "set": "ties_15",
+      "n_pos": 99,
+      "n_neg": 514,
+      "n_tied_scores": 553,
+      "sklearn": 0.9388535157017648,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 0.00030460244468033526
+    },
+    {
+      "set": "ties_16",
+      "n_pos": 325,
+      "n_neg": 1351,
+      "n_tied_scores": 1183,
+      "sklearn": 0.8671616466435119,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 7.971303308096367e-05
+    },
+    {
+      "set": "ties_17",
+      "n_pos": 100,
+      "n_neg": 1359,
+      "n_tied_scores": 1398,
+      "sklearn": 0.8189220014716704,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 0.00037159676232523253
+    },
+    {
+      "set": "ties_18",
+      "n_pos": 578,
+      "n_neg": 612,
+      "n_tied_scores": 1126,
+      "sklearn": 0.6584981455096457,
+      "diff_midrank": 1.1102230246251565e-16,
+      "diff_ordinal": 0.0003547843589568611
+    },
+    {
+      "set": "ties_19",
+      "n_pos": 525,
+      "n_neg": 920,
+      "n_tied_scores": 945,
+      "sklearn": 0.8870527950310559,
+      "diff_midrank": 0.0,
+      "diff_ordinal": 4.037267080747586e-05
+    }
+  ],
+  "icc": [
+    {
+      "cohort": "PXD001064",
+      "proteins": 273,
+      "proteins_with_icc": 259,
+      "max_abs_diff": 5.551115123125783e-16,
+      "median_icc": 0.3622955679898948
+    },
+    {
+      "cohort": "PXD004242",
+      "proteins": 150,
+      "proteins_with_icc": 150,
+      "max_abs_diff": 3.3306690738754696e-16,
+      "median_icc": 0.31016292877512674
+    }
+  ],
+  "weighted_corr": [
+    {
+      "cohort": "PXD001064",
+      "run_pairs": 26565,
+      "max_abs_diff_weighted_vs_DescrStatsW": 7.771561172376096e-16,
+      "max_abs_diff_unweighted_vs_DescrStatsW": 7.771561172376096e-16,
+      "max_abs_diff_unweighted_vs_pandas_corr": 1.1102230246251565e-15
+    },
+    {
+      "cohort": "PXD004242",
+      "run_pairs": 44850,
+      "max_abs_diff_weighted_vs_DescrStatsW": 1.3322676295501878e-15,
+      "max_abs_diff_unweighted_vs_DescrStatsW": 1.2212453270876722e-15,
+      "max_abs_diff_unweighted_vs_pandas_corr": 1.1102230246251565e-15
+    },
+    {
+      "cohort": "PXD062541",
+      "run_pairs": 1540,
+      "max_abs_diff_weighted_vs_DescrStatsW": 6.106226635438361e-16,
+      "max_abs_diff_unweighted_vs_DescrStatsW": 4.996003610813204e-16,
+      "max_abs_diff_unweighted_vs_pandas_corr": 4.440892098500626e-16
+    }
+  ]
+}
