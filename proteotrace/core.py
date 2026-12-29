@@ -1,8 +1,8 @@
-"""The scoring pipeline, exactly as validated on PXD001064 and PXD004242.
+"""Scoring pipeline: protein filtering, normalisation and pairwise correlation.
 
-Nothing here uses donor labels. Labels enter only in `report.py`, to judge the
-scores after the fact. Keeping that boundary in code is the reason the method
-can be run on a cohort whose labels are the thing under suspicion.
+Donor labels are not used in this module. They are used only in report.py,
+after the scores have been computed, so the scores do not depend on the
+labels being checked.
 """
 from __future__ import annotations
 
@@ -106,29 +106,22 @@ def pair_table(scores: pd.DataFrame, donors: pd.Series,
 def threshold_from_pairs(pairs: pd.DataFrame, specificity: float = 0.99,
                          cross_batch_only: bool = True,
                          rivals_per_run: int = 1) -> tuple[float, float]:
-    """Two thresholds from this cohort's own different-donor pairs.
+    """Match and alternative-donor thresholds from the cohort's different-donor pairs.
 
-    Calibrating on the cohort in hand, rather than carrying a number over from
-    our validation cohorts, is deliberate: the score scale shifts with
-    platform, depth and matrix, so a fixed cut-off would not transfer.
+    Thresholds are set within the cohort being checked, because the score
+    distribution depends on the platform, depth and sample type.
 
-    Two thresholds are returned because they answer different questions.
+    `match` is the `specificity` quantile of the different-donor scores. It is
+    used to decide whether a run matches its assigned donor.
 
-    `match` is the plain quantile at `specificity`, and asks whether a run
-    looks like its own donor.
+    `rival` is used to decide whether another donor matches a run. Because each
+    run is compared with many other runs, the tail probability can be divided
+    across `rivals_per_run` comparisons. The quantile is capped so that about
+    20 observed different-donor pairs remain above it, so the threshold is not
+    extrapolated beyond the data.
 
-    `rival` asks whether some *other* donor looks like this run, and that
-    question is asked once per rival run. At 99% per pair and 300 rivals you
-    would expect roughly three spurious rivals for every run, which is why a
-    naive threshold buries the user in false alarms. `rival` therefore spends
-    the same error budget across all the comparisons actually made. It is
-    capped at the highest quantile the observed pairs can support, so it never
-    extrapolates past the data; once the cap binds (about rivals_per_run > 10
-    on our cohorts), raising rivals_per_run further changes nothing.
-
-    The batch medians this score depends on must be estimated on the cohort
-    being checked, including the runs under test. Medians carried over from
-    other samples do not centre the new runs and inflate every score.
+    The batch medians that the scores depend on must be estimated on the cohort
+    being checked, including the runs under test.
     """
     negatives = pairs.loc[~pairs["same_donor"]]
     if cross_batch_only and (~negatives["same_batch"]).any():

@@ -1,22 +1,17 @@
 #!/usr/bin/env python3
-"""Primary estimand, step ablation and donor-cluster CIs for both cohorts.
+"""Primary pair comparison, processing-step comparison and donor-cluster CIs.
 
-Written in response to the pre-preprint audit (docs/AUDIT_REPORT.md). Three
-things changed relative to the earlier analysis scripts:
+Same-donor pairs from different batches are compared with unrelated
+different-donor pairs from different batches. In PXD001064 the 137 twin pairs
+are excluded and analysed separately (analysis_mz_dz_ladder.py). In PXD004242
+pairs within and between plate groups are kept; the within-plate-group
+comparison is reported as a secondary result (Table S2).
 
-1. One estimand for both cohorts. Same-donor pairs on different batches
-   against unrelated different-donor pairs on different batches. In PXD001064
-   that excludes the 137 twin pairs (they are analysed separately in the
-   relatedness ladder); in PXD004242 it keeps pairs across plate groups,
-   because the tool scores rivals against every other batch. The earlier
-   within-plate-group restriction is kept as a secondary, design-aware number.
-2. A 2x2 ablation. The earlier "raw" baseline omitted both the per-batch
-   median subtraction and the per-protein z-scaling, so the raw-to-corrected
-   gain could not be attributed to either step. Every result is now reported
-   for raw, scaling only, batch correction only, and both.
-3. Uncertainty. Assignment quantiles describe run-selection variability only.
-   Donor-cluster bootstrap CIs are added (twin pair is the cluster in
-   PXD001064, donor in PXD004242).
+Results are reported for four processing variants (Table S1): run-centred
+only, protein scaling only, batch-median subtraction only, and both steps.
+For PXD004242, ranges across the 200 random run selections describe selection
+variability. Uncertainty is given by donor-cluster bootstrap CIs (twin pair is
+the cluster in PXD001064, donor in PXD004242).
 
     python analysis_primary_estimand.py
 """

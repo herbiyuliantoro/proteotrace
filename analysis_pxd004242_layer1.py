@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Layer-1 PXD004242 validation using one run per biological sample.
+"""PXD004242 analysis using one technical run per biological sample.
 
-The script deliberately keeps one technical run for each individual x timepoint.
-It reports all-pair and cross-plate metrics separately. A fixed technical
-replicate is a useful literal "one run" sensitivity analysis, but if same-donor
-pairs never cross plates the cross-plate AUC is undefined and must not be treated
-as an external validation equivalent to PXD001064.
+Each donor x timepoint sample contributes one technical run. All-pair and
+cross-plate metrics are reported separately. Selections that use a fixed
+replicate index are diagnostics only: when same-donor pairs do not cross
+plates, the cross-plate AUC is undefined.
 """
 from __future__ import annotations
 

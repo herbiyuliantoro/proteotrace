@@ -119,28 +119,22 @@ def build_parser() -> argparse.ArgumentParser:
                        default="auto", help="matrix format (default: auto)")
     check.add_argument("--min-coverage", type=float, default=0.99,
                        help="keep features observed in at least this fraction of "
-                            "runs; a feature missing from only one run is always "
-                            "kept unless this is 1. On shallow cohorts 0.90 can "
-                            "work better (default: 0.99)")
+                            "runs; features missing from only one run are also "
+                            "kept unless this is 1 (default: 0.99)")
     check.add_argument("--specificity", type=float, default=0.99,
-                       help="false-flag rate to calibrate the threshold at "
-                            "(default: 0.99)")
+                       help="pairwise specificity used to set the match "
+                            "threshold from different-donor scores (default: 0.99)")
     check.add_argument("--margin", type=float, default=0.20,
-                       help="how far another donor must beat the claimed donor "
-                            "before a swap is called. This is the main knob. "
-                            "Measured on our two cohorts (validate_tool.py): 0.05 "
-                            "catches 74-99%% of planted swaps but flags 11-14%% of "
-                            "uninvolved runs; 0.20 catches 70-98%% and flags 2-4%%. "
-                            "The default was chosen on these same cohorts; nested "
-                            "tuning puts the optimism at about 0.01-0.02 in "
-                            "Youden J (default: 0.20)")
+                       help="minimum amount by which the best other-donor "
+                            "score must exceed the assigned-donor score before a "
+                            "possible swap is reported. Lower values detect more "
+                            "exchanges but flag more runs; see docs/TUTORIAL.md "
+                            "(default: 0.20)")
     check.add_argument("--rival-adjust", type=int, default=1,
-                       help="spread the error budget over this many rival "
-                            "comparisons per run. Raising it cuts false alarms "
-                            "but costs far more sensitivity than tightening "
-                            "--margin does, so it is off by default. Above about "
-                            "10 the threshold hits its data-supported cap and "
-                            "larger values change nothing (default: 1)")
+                       help="divide the tail probability for alternative-donor "
+                            "matches across this many comparisons per run. Values "
+                            "above 1 reduce flags but also reduce sensitivity "
+                            "(default: 1)")
     check.add_argument("--min-overlap", type=int, default=30,
                        help="minimum shared features for a pair to be scored; "
                             "the panel left after --min-coverage must be at "

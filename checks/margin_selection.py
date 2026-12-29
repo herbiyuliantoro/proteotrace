@@ -1,15 +1,15 @@
-"""Attack 1: optimism of tuning --margin on the cohorts it is reported on.
+"""Selection of the score margin and the optimism of that selection.
 
-Nested design: split donors into halves A/B, run the WHOLE tool on each half as
-its own cohort, tune the margin on A with planted swaps, report it on B, and
-compare with B's own in-sample optimum. Plus cross-cohort transfer, plus the
-rival-adjust check.
+Nested design: split donors into halves A and B, run the whole tool on each half
+as its own cohort, select the margin on A with simulated exchanges, apply it to
+B, and compare with B's own optimum. Also reports transfer of the margin between
+cohorts and a comparison with the alternative-donor threshold adjustment.
 """
 import warnings
 warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
-from a3_tool import load, score_once, verdicts, uniform_planter, repo_planter, account
+from tool_simulation import load, score_once, verdicts, uniform_planter, repo_planter, account
 
 GRID = np.round(np.arange(0.0, 0.501, 0.025), 3)
 
@@ -70,10 +70,10 @@ for n, D in full.items():
     print(f"\n{n} full-cohort sweep (uniform swaps, 30 repeats):")
     print(D[["sens", "fa_repo_def", "fa_uninvolved", "fa_collateral", "J"]].round(3).to_string())
 
-# repo planter, same grid: where is "the best point"?
+# earlier first-batch exchange procedure, same grid
 for n in ("PXD001064", "PXD004242"):
     D = sweep(*load(n), 5, 100, planter=repo_planter)
-    print(f"\n{n} REPO planter seeds 100-104, J-optimal margin = {pick(D)}")
+    print(f"\n{n} first-batch planter seeds 100-104, J-optimal margin = {pick(D)}")
     print(D.loc[[0.05, 0.1, 0.15, 0.2, 0.25, 0.3], ["sens", "fa_repo_def", "J"]].round(3).to_string())
 
 # rival-adjust (Bonferroni-style) vs margin at matched false-alarm rate

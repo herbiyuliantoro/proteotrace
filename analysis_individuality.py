@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Idea 2 of docs/EXTENSION_PLAN.md: weight proteins by how individual they are.
+"""Protein weighting by intraclass correlation (docs/EXTENSION_PLAN.md, idea 2).
 
 Each protein gets a weight equal to its intraclass correlation (ICC): the share
 of its variance that lies between donors rather than within a donor. Two runs

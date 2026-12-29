@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Figure 2: what each preprocessing step adds.
 
-Three columns: raw (log2, run-median centred), plus per-protein scaling, plus
-per-batch median subtraction. The earlier two-column version compared raw with
-"after batch correction" while the second column also contained the scaling
-step, which credited batch correction with gains that scaling makes (audit F1).
+Three columns: run-centred log2 values, after protein scaling, and after
+batch-median subtraction followed by protein scaling.
 
 Raw and corrected scores live on different scales (raw correlations sit near
 0.95 because overall abundance dominates), so a shared raw axis would hide the

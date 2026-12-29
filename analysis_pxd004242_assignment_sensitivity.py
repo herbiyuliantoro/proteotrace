@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assignment-aware layer-1 sensitivity for PXD004242.
+"""Run-selection analysis for PXD004242 (timepoint-rotation and random selections; Table S2).
 
 Each draw keeps exactly one run per biological sample. Primary pairs are
 restricted to different actual plates inside the same plate group. This

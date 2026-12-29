@@ -1,7 +1,7 @@
 name: tool and figures
 
-# Proves the claim the README makes: the tracked files alone are enough to
-# rebuild every main figure, with no download and no local state.
+# Checks that the tracked files are sufficient to install the tool and to
+# rebuild every figure without downloads.
 on:
   push:
     branches: [main]

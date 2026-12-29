@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Swap detection by the shipped tool, against visits per donor (Figure 6B).
+"""Detection of simulated label exchanges by visits per donor (Figure 6B, Table S5).
 
-Replaces the earlier reference-curve figure, which scored a closed-set,
-within-plate-group donor identification rather than the tool (audit F11).
-Here each donor in PXD004242 is subsampled to k visits, the subsampled cohort
-is run through the tool exactly as `proteotrace check` runs it, and the same
-planted-swap accounting as validate_tool.py is applied.
+Each PXD004242 donor is subsampled to k visits, the subsampled cohort is
+scored as `proteotrace check` scores it, and the exchange accounting of
+validate_tool.py is applied.
 
     python analysis_tool_visit_curve.py
 """

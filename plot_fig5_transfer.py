@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Figure 5: the external cohort reproduces the result, and what it rests on.
+"""Figure 5: technical-run selection and protein coverage in PXD004242.
 
-A  every one of 200 random one-run assignments, through each preprocessing step
-B  the feature panel, evaluated on the same 200 assignments: high-coverage
-   proteins carry the signal; panels of arbitrary, mostly sparse proteins lose it
+A  AUC across 200 random selections of one technical run per sample, for each
+   processing step
+B  AUC and sensitivity at 99% specificity for the default panel, the 273
+   highest-coverage proteins and random 273-protein panels, on the same
+   run selections
 """
 from __future__ import annotations
 

@@ -1,22 +1,15 @@
 #!/usr/bin/env python3
-"""Export the PXD004242 primary pair scores so figures can show distributions.
+"""Export PXD004242 pair scores for the representative run selection.
 
-The frozen analyses store summary AUCs only, which is enough for a point
-estimate but not enough to draw a distribution. This script re-runs the
-pipeline for one assignment and writes every primary pair with its raw,
-scaling-only and corrected score, so a figure can show the overlap the AUC
-summarises.
+Writes every primary pair (same-donor and different-donor pairs on different
+plates) with its run-centred, scaling-only and corrected score. The run
+selection is the one whose corrected AUC is closest to the median of the 200
+random selections in analysis_primary_estimand.py. Figures 2 and 4 read this
+table.
 
-The assignment is the *median* random draw of analysis_primary_estimand.py:
-the draw whose corrected AUC is closest to the median of the 200. (The earlier
-timepoint-rotation assignment scored above all 200 random draws, so drawing
-the figures from it showed a best case; audit F4.) The pair set is the primary
-estimand: same-donor against different-donor pairs on different plates, across
-plate groups.
-
-The expected values below were verified with an independent implementation
-(audit/audit_lib.py, which reads only the MaxQuant zip and the SDRF). The
-script fails loudly if the recomputed AUCs drift from them.
+The expected AUCs below were reproduced with a separate implementation
+(checks/reference_lib.py, which reads only the MaxQuant archive and the SDRF).
+The script stops if the recomputed values differ from them.
 """
 from __future__ import annotations
 

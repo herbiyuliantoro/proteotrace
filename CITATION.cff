@@ -6,7 +6,7 @@ authors:
     given-names: "Herbi"
     email: "hey325@lehigh.edu"
     affiliation: "Lehigh University"
-version: 0.3.1
+version: 0.3.2
 license: MIT
 repository-code: "https://github.com/herbiyuliantoro/proteotrace"
 keywords:

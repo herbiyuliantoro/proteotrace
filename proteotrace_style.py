@@ -15,12 +15,9 @@ Type          Arial (registered from the Windows font directory under WSL),
               explanation that would need smaller type belongs in the caption.
 Widths        `WIDTH_1COL` 84 mm (238 pt), `WIDTH_2COL` 176 mm (499 pt).
 Axes          Black left and bottom spines, outward ticks, no grid.
-Colour        Categorical slots 1-3 of the validated reference palette
-              (blue/orange/aqua). That three-hue subset clears the all-pairs
-              colour-vision gates (worst CVD dE 9.2, normal-vision dE 24.0),
-              so it is safe for scatter and small-multiple use. Greys are
-              non-series: they carry "baseline", "unrelated" or "raw", never
-              a fourth category competing with the hues.
+Colour        Three categorical hues chosen to remain distinguishable with
+              common colour-vision deficiencies. Greys mark reference
+              groups (baseline, unrelated, run-centred values).
 Export        Vector PDF with TrueType (type 42) fonts for editable text,
               600 dpi TIFF (LZW) for submission, and 600 dpi PNG for viewing.
 """

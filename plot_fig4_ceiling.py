@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
-"""Figure 4: where the discrimination stops, and why.
+"""Figure 4: effect of a stricter score threshold on sensitivity.
 
-A, B  the two score distributions in each cohort (primary estimand), with the
-      95% and 99% specificity thresholds drawn on them. The same-donor mass to
-      the left of a threshold is what the screen misses.
-C     the resulting operating points with donor-cluster bootstrap 95% CIs,
-      which are much wider than the run-assignment ranges shown earlier.
+A, B  score distributions of same-donor and unrelated pairs in each cohort,
+      with the thresholds for 95% and 99% specificity
+C     sensitivity at both thresholds, with donor-cluster bootstrap 95% CIs
 """
 from __future__ import annotations
 

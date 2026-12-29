@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Figure 6: what the screen delivers in use.
+"""Figure 6: matching over time and swap detection by visit count in PXD004242.
 
-A  donor signal against the gap between visits, including the pairs that span
-   the weight-loss intervention (primary estimand, 200 assignments)
-B  the shipped tool on planted swaps, against the number of visits each donor
-   has: swaps caught, uninvolved runs flagged, and the swapped donors' other
-   runs flagged. This replaces a closed-set, within-plate-group identification
-   curve that was not what the tool does (audit F11).
+A  AUC by interval between visits, including pairs that span the weight-loss
+   intervention (200 run selections)
+B  detection of simulated label exchanges by the released tool against the
+   number of visits per donor: exchanged runs flagged, runs of uninvolved
+   donors flagged, and other runs of the involved donors flagged
 """
 from __future__ import annotations
 

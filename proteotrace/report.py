@@ -12,7 +12,7 @@ MIN_SCORED_FRACTION = 0.5
 
 
 def run_report(scores: pd.DataFrame, donors: pd.Series, batches: pd.Series,
-               threshold: float, margin: float = 0.05,
+               threshold: float, margin: float = 0.20,
                cross_batch_only: bool = True,
                rival_threshold: float | None = None) -> pd.DataFrame:
     """Compare each run with its assigned donor and best other-donor match.

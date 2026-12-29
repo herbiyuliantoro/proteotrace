@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Third cohort: PXD062541, run through the shipped tool at its defaults.
+"""Third cohort: PXD062541, analysed with the released tool at its default settings.
 
 PXD062541 (Otton lab, Cruzeiro do Sul University; Orbitrap Exploris 480,
 DIA-NN): 28 obese adults, plasma before and after epicatechin
-supplementation, two samples each. A different lab, instrument and software
-from both validation cohorts, so it is the first cohort the method was not
-developed on.
+supplementation, two samples each. It differs from the two development
+cohorts in laboratory, instrument and software, and was not used to develop
+the method.
 
 Rules fixed before looking at the results (decided 2026-10-02):
 
@@ -18,7 +18,7 @@ Rules fixed before looking at the results (decided 2026-10-02):
   `W1_B.raw` that is otherwise absent from the report. `WB_1` is therefore
   read as W1_B (Women 1, before). This is an inference from file names, not
   a confirmation from the submitters.
-* Planted swaps use the same planter and accounting as validate_tool.py,
+* Simulated exchanges use the same procedure and accounting as validate_tool.py,
   with 6 pairs per repeat (12 of 28 people) because the cohort is small.
 
     python analysis_pxd062541.py

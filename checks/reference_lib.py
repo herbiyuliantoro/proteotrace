@@ -1,8 +1,8 @@
-"""Independent re-implementation for the ProteoTrace audit.
+"""Reference implementation of the ProteoTrace scoring, used to cross-check the released code.
 
-Written from the method description, NOT by importing the repo's code.
-Only raw inputs are read: the PXD001064 matrix + PRIDE sample map, the
-PXD004242 MaxQuant zip + community SDRF.
+Written from the method description without importing the package. Only raw
+inputs are read: the PXD001064 matrix and PRIDE sample map, and the PXD004242
+MaxQuant archive and community SDRF.
 """
 from __future__ import annotations
 

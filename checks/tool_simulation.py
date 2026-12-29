@@ -1,7 +1,7 @@
-"""Claim 7: what the shipped tool's validation actually measures.
+"""Simulated label exchanges with the released scoring and report code.
 
-Uses the SHIPPED scoring/report code (that is the object of claim 7) but an
-independent swap planter and independent accounting.
+Uses the package's scoring and verdict code with a separate exchange procedure
+and separate accounting. Imported by margin_selection.py.
 """
 import sys
 from pathlib import Path
@@ -41,6 +41,7 @@ def verdicts(scores, S, margin, spec=0.99, rival_adjust=1):
 
 # --- 1. what the repo's planter actually does
 def repo_planter(S, n_pairs, rng):
+    """Earlier exchange procedure that fills its quota from the first batches; kept for comparison."""
     table, swapped = S.copy(), []
     for _, block in table.groupby("batch"):
         if len(swapped) >= n_pairs * 2:
@@ -104,21 +105,21 @@ if __name__ == "__main__":
         X, S = load(name)
         scores = score_once(X, S)
         print(f"\n######## {name}: runs={len(S)} donors={S.donor.nunique()} batches={S.batch.nunique()}")
-        # (a) repo planter: which batches do the swaps come from?
+        # (a) first-batch planter: which batches do the swaps come from?
         for rep_i in range(5):
             t, sw = repo_planter(S, 12, np.random.default_rng(100 + rep_i))
             b = S.set_index("run").loc[sw, "batch"].value_counts().to_dict()
-            print(f"  repo planter seed {100+rep_i}: swapped runs by batch {b}")
+            print(f"  first-batch planter seed {100+rep_i}: swapped runs by batch {b}")
         # (b) the clean cohort, nothing planted
         for m in (0.05, 0.20):
             v = verdicts(scores, S, m)["verdict"].value_counts().to_dict()
             print(f"  CLEAN cohort margin {m}: {v}")
-        # (c) repo planter, decomposed
+        # (c) first-batch planter, decomposed
         rows = []
         for rep_i in range(5):
             t, sw = repo_planter(S, 12, np.random.default_rng(100 + rep_i))
             rows.append(account(verdicts(scores, t, 0.20), S, t, sw))
-        print("  repo planter m=0.20 decomposed:", pd.DataFrame(rows).mean().round(4).to_dict())
+        print("  first-batch planter m=0.20 decomposed:", pd.DataFrame(rows).mean().round(4).to_dict())
         # (d) uniform planter, many repeats, margin sweep
         res = []
         for rep_i in range(40):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Loaders shared by the main figures.
+"""Data loaders shared by the main figures.
 
-Keeping these in one place means every figure reads the same frozen artefacts
-and no figure can quietly recompute a number differently from its neighbour.
+All main figures read their values through these functions, so each value is
+computed in one place.
 """
 from __future__ import annotations
 

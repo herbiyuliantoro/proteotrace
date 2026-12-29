@@ -1,7 +1,12 @@
-"""Attack 2 (held-out fitting), step attribution, attack 5 (residual plate signal)."""
+"""Preprocessing fitted on training donors and applied to held-out donors.
+
+Also reports AUC for each processing step and residual plate structure in
+PXD004242 (timepoint-rotation selection). Summarised in the Supplementary
+Methods ("Checking the processing values and score margin").
+"""
 import numpy as np
 import pandas as pd
-from audit_lib import (load_pxd001064, extract_pxd004242, load_pxd004242_meta, longitudinal,
+from reference_lib import (load_pxd001064, extract_pxd004242, load_pxd004242_meta, longitudinal,
                        score_matrix, pairs_from, auc, sens_at_spec, TIME_ORDER)
 
 # ------------------------------------------------------------------ cohorts
@@ -48,7 +53,7 @@ if True:
         print(f"  PXD001064 {tag} ({len(drop)} removed, {len(keep)} left): "
               f"AUC={auc(e.same_donor, e.score):.4f} sens99={sens_at_spec(e.same_donor, e.score):.4f}")
 
-print("\n=== attack 2: fit on training donors, score held-out donors")
+print("\n=== held-out donors: fit on training donors, score held-out donors")
 rng = np.random.default_rng(1)
 for cohort, X, m in ((1, X1, m1), (2, X2r, rot)):
     rows = []
@@ -87,7 +92,7 @@ for cohort, X, m in ((1, X1, m1), (2, X2r, rot)):
     print(f"  {'PXD001064' if cohort == 1 else 'PXD004242 rotation'} (50 donor splits): ")
     print("   ", D.describe().loc[["mean", "50%", "min", "max"]].round(4).to_string().replace("\n", "\n    "))
 
-print("\n=== attack 5: residual plate / date structure in PXD004242 (rotation)")
+print("\n=== residual plate and date structure in PXD004242 (rotation)")
 S, _ = score_matrix(X2r, rot.batch)
 P = pairs_from(S, rot, ("donor", "batch", "group", "date"))
 prim = P[P.same_group & ~P.same_batch].copy()

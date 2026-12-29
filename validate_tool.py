@@ -1,24 +1,16 @@
 #!/usr/bin/env python3
-"""Measure what the shipped tool does, by planting swaps we know the answer to.
+"""Simulated label exchanges for the released tool (Tables S3 and S4).
 
-A QC tool that cannot state its own false-alarm rate is not usable, so this
-plants known swaps in both validation cohorts, runs the same code path the CLI
-runs, and reports how many it caught and how many runs it disturbed.
+Labels are exchanged between two runs from different donors in the same
+batch, as in a reciprocal sample exchange after plating. Pairs are drawn
+across all batches, and each donor is used at most once per repeat. Scores do
+not depend on donor labels, so each cohort is scored once and only the labels
+change between repeats.
 
-Design, revised after the pre-preprint audit (docs/AUDIT_REPORT.md, F2):
-
-* Swaps are reciprocal label exchanges between two runs on the same batch,
-  which is exactly the data a tube swap after plating produces. Pairs are
-  drawn uniformly over *all* batches (the first version filled its quota from
-  the alphabetically first batch), and no donor is touched by two swaps.
-* "Flagged" runs are split three ways. A swap between donors A and B also
-  leaves A's and B's *other* runs compared against a wrong reference; with two
-  visits per donor those are flagged by construction. They are reported as
-  collateral, separately from runs whose donor was not involved at all.
-* The clean cohort (nothing planted) is reported too, including `review`.
-
-The similarity matrix does not depend on donor labels, so each cohort is
-scored once and only the labels change between repeats.
+Flagged runs are reported in three groups: exchanged runs, runs from donors
+without exchanges, and the other runs of donors involved in exchanges, whose
+donor reference contains an exchanged label. Verdicts with the deposited
+labels unchanged are also reported.
 
     python validate_tool.py
 """

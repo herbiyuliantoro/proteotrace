@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""MZ/DZ/unrelated similarity ladder for the PXD001064 pilot."""
+"""Similarity of same-donor, MZ twin, DZ twin and unrelated pairs in PXD001064 (Figure 3).
+"""
 from __future__ import annotations
 
 import argparse

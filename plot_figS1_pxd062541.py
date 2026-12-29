@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure S1: the third cohort (PXD062541), run through the tool at its defaults.
+"""Figure S1: the third cohort (PXD062541), analysed with the default settings.
 
 A, B  pair scores before and after per-protein scaling, standardised against
       the different-donor distribution as in Figure 2. No batch information is

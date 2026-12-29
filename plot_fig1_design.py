@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Figure 1: how the similarity score is computed, and which pairs it is read on.
+"""Figure 1: protein abundance processing and the run pairs that are compared.
 
-A  the three steps, shown on a real slice of PXD001064: quantify, remove the
-   per-batch offset, then correlate two runs
-B  the pairing rule. Only pairs on different batches are read; across plate
-   groups as well as within them, because the tool compares a run with every
-   other batch. Same-batch pairs are never used
+A  processing steps on a slice of PXD001064: log2 abundances after run-median
+   centring, after batch-median subtraction, and the correlation of two runs
+B  pair definitions: same-donor and unrelated-donor pairs from different
+   batches, within or between plate groups; same-batch pairs are excluded
 """
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Idea 3 of docs/EXTENSION_PLAN.md: genotype-like peptides.
+"""Peptide-ratio score (docs/EXTENSION_PLAN.md, idea 3).
 
 Uses the peptide-to-protein ratio matrices written by extract_peptide_ratios.py.
 The peptide score is an ICC-weighted Pearson correlation over batch-corrected,

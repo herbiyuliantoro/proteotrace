@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Cross-batch confounding check for the PXD001064 ProteoTrace pilot.
+"""Cross-batch scoring helpers for PXD001064.
 
-The matrix is an OpenSWATH target-rank-1 protein-group table produced by the
-pilot extraction. No donor labels are used to select features or normalize
-the scores. Acquisition batch is inferred from the run filename date and is
-used only for an unsupervised per-batch median correction.
+The matrix is an OpenSWATH protein table (rank-1 target peak groups). Donor
+labels are not used to select proteins or to normalise scores. The
+acquisition batch is taken from the date in the run file name and is used
+only for batch-median subtraction.
 """
 from __future__ import annotations
 

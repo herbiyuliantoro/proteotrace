@@ -1,7 +1,8 @@
-"""Claim 4: donor-cluster bootstrap CIs, and threshold portability across donors."""
+"""Donor-cluster bootstrap CIs and transfer of the match threshold between donor halves.
+"""
 import numpy as np
 import pandas as pd
-from audit_lib import (load_pxd001064, extract_pxd004242, load_pxd004242_meta, longitudinal,
+from reference_lib import (load_pxd001064, extract_pxd004242, load_pxd004242_meta, longitudinal,
                        draw_one_run_per_sample, score_matrix, pairs_from, auc, sens_at_spec)
 
 X1, m1 = load_pxd001064()
