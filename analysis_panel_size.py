@@ -26,8 +26,7 @@ from reference_lib import (load_pxd001064, extract_pxd004242, load_pxd004242_met
                            longitudinal, draw_one_run_per_sample, preprocess,
                            pairwise_corr, pairs_from, auc, sens_at_spec)
 
-# 150 is computed to keep the random draws identical to the reported run, but it is not
-# reported: it exceeds the default panel in some PXD004242 run selections.
+# Size 150 keeps the random draws reproducible; not reported (exceeds some PXD004242 panels).
 SIZES = [30, 50, 75, 100, 150]
 NSUB = 20
 rng = np.random.default_rng(20261228)

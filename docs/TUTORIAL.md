@@ -58,16 +58,16 @@ yanliu_L130313_029_SW Twin pair-49-B                   0.142   Twin pair-10-B   
 
 ## 3. Interpret the console output
 
-**`273 features`** — the protein groups passing the coverage filter. Selecting
+**`273 features`** - the protein groups passing the coverage filter. Selecting
 proteins measured in nearly every run provides a consistent set for comparison.
 `summary.json` records that 439 proteins were excluded here.
 
-**`threshold 0.3161`** — the 99th percentile of eligible different-donor pair
+**`threshold 0.3161`** - the 99th percentile of eligible different-donor pair
 scores in this cohort, using the supplied donor annotations. The threshold is
 estimated for each cohort because the score distributions can differ between
 datasets. Pairwise specificity does not set the false-flag rate per run.
 
-**`swap margin 0.20`** — the minimum difference between the best other-donor
+**`swap margin 0.20`** - the minimum difference between the best other-donor
 score and the assigned-donor score for a suspected swap. The assigned-donor
 score must also be below threshold and the other-donor score above threshold.
 See §8 for settings.
@@ -106,7 +106,7 @@ This can occur when too few proteins are measured in common with other runs.
 
 ## 5. Inspect the seven flagged runs
 
-Check `best_other_donor` against the study metadata:
+Compare `best_other_donor` with the study metadata:
 
 ```text
 yanliu_L130109_027_SW   Twin pair-41-B  →  Twin pair-41-A    ← the donor's own twin (DZ)
@@ -121,12 +121,12 @@ yanliu_L130313_029_SW   Twin pair-49-B  →  Twin pair-10-B    ← unrelated don
 
 Three of the seven point at the donor's own twin: one identical, two
 fraternal. Identical twins score almost as
-high as the same person, and fraternal twins clear the threshold about one
-time in five (against fewer than one in a hundred for unrelated pairs). These
+high as the same person, and about one in five fraternal twin pairs reach the
+threshold (fewer than one in a hundred unrelated pairs). These
 three flags do not establish a sample mix-up.
 
 The other four point at unrelated donors and need review. In the simulated-swap
-evaluations, about 2–4% of runs from uninvolved donors were also flagged.
+evaluations, about 2-4% of runs from uninvolved donors were also flagged.
 When a sample comes from someone outside the cohort, the tool still names the
 best-scoring enrolled donor. That donor is a candidate to investigate; the
 score does not identify the sample's source. Both runs of Twin pair-41-B are
@@ -140,8 +140,8 @@ more than one study ID.
 ## 6. Output files
 
 ```text
-qc/run_report.tsv    one row per run — start here
-qc/pair_scores.tsv   every pair and its score — for your own plots
+qc/run_report.tsv    one row per run - main output
+qc/pair_scores.tsv   every pair and its score - for custom plots
 qc/summary.json      counts, thresholds, settings, caveats
 ```
 
@@ -162,7 +162,7 @@ qc/summary.json      counts, thresholds, settings, caveats
 
 Check `n_reference_runs`. A value of 1 means that the assigned-donor score rests
 on a single pair. Additional visits provide more comparisons; detection rates
-by visit count are reported in the analysis log.
+by visit count are in `data/PXD004242/PXD004242_tool_visit_curve.json`.
 
 ---
 
@@ -179,17 +179,17 @@ Plate2_A02    subj_027   plate2
 ```
 
 **`run`** must match the row names of your matrix exactly.
-For MaxQuant, the run names are whatever follows
+For MaxQuant, the run names are the text after
 `Intensity ` in `proteinGroups.txt`.
 
 **`donor`** is the subject the sample is supposed to be from. Any string.
 
-**`batch`** is whatever groups runs technically: plate, acquisition day, LC
+**`batch`** is the technical grouping of runs: plate, acquisition day, LC
 column, instrument or digestion batch. Choose labels that reflect the study's
 technical design. If all runs form one batch, the column may be omitted. The
 CLI then uses all eligible pairs and reports the absence of batch information.
 Removing batch annotation from the two development cohorts increased the
-number of suspected swaps 4–10-fold; this is not an estimated error rate for
+number of suspected swaps 4-10-fold; this is not an estimated error rate for
 every single-batch study.
 
 With multiple batches, the tool warns about batches containing fewer than
@@ -230,7 +230,7 @@ its performance on a new dataset can differ.
 **`--rival-adjust`** (default 1, off) raises the other-donor match threshold.
 In the development evaluations, it reduced sensitivity more than increasing
 `--margin` for a similar reduction in flags.
-Above about 10 it stops having any effect.
+Values above about 10 have no further effect.
 
 **`--min-coverage`** (default 0.99) decides which proteins are used: those seen
 in at least this fraction of runs. A protein missing from just one run is also
@@ -248,36 +248,36 @@ false-flag rate per run.
 
 ## 9. Troubleshooting
 
-**`only N runs appear in both files`** — your `run` column doesn't match the
-matrix row names. Compare them side by side; usually it's a `.raw` extension,
-a path prefix, or different capitalisation.
+**`only N runs appear in both files`** - the `run` column does not match the
+matrix row names. Common causes are a `.raw` extension, a path prefix, or
+different capitalisation.
 
-**`only N features are observed in 99% of runs`** — too much missingness. Try
-`--min-coverage 0.95`. If that still fails, check the matrix really is runs in
-rows and features in columns.
+**`only N features are observed in 99% of runs`** - too many missing values. Try
+`--min-coverage 0.95`, and check that the matrix has runs in rows and features
+in columns.
 
-**`no positive numbers could be read`** — the file was found but none of its
-values parsed as numbers. Usually the column layout or the format is wrong; try
+**`no positive numbers could be read`** - the file was found but none of its
+values parsed as numbers. Check the column layout, or set
 `--format`.
 
-**`note: values use a decimal comma`** — not an error. The export was written
+**`note: values use a decimal comma`** - not an error. The export was written
 with a European locale (`7,04E+12`), and the tool read the commas as decimal
 points. Conversion is skipped if any value contains both `.` and `,`, or if
 replacing commas does not parse at least 99% of the previously unparsed values.
 Remaining unparseable values become missing values. Check the export's number
 format before analysis; a mixed format does not always cause an error.
 
-**`missing the column(s) ['donor']`** — the annotation needs `run` and `donor`
+**`missing the column(s) ['donor']`** - the annotation needs `run` and `donor`
 at minimum. Column names are stripped of surrounding spaces and converted to
 lower case when read.
 
-**`these runs appear more than once`** — duplicate run names. If they are
+**`these runs appear more than once`** - duplicate run names. If they are
 technical replicates, either give them distinct names or keep one per sample.
 
-**`note: every run is in one batch`** — not an error, but read §7.
+**`note: every run is in one batch`** - not an error; see §7.
 
-**`warning: N batch(es) have fewer than 5 runs`** — those runs are distorted by
-their own batch median and can be flagged spuriously. Merge the batch into a
+**`warning: N batch(es) have fewer than 5 runs`** - the batch median is dominated by
+these runs, which can cause false flags. Merge the batch into a
 neighbouring one if that is technically defensible; otherwise discount
 verdicts on those runs.
 

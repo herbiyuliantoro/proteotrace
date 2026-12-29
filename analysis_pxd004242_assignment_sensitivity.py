@@ -23,7 +23,7 @@ SPECIFICITIES = (0.95, 0.99)
 
 
 def corr_scores(values: pd.DataFrame) -> np.ndarray:
-    # pandas' pairwise correlation preserves the existing min-periods contract.
+    # pairwise-complete Pearson, at least 30 shared proteins
     return values.T.corr(min_periods=30).to_numpy(dtype=float)
 
 

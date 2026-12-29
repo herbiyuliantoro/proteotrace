@@ -46,7 +46,7 @@ def draw_thresholds(ax, block: dict, letter: str, title: str, bins: np.ndarray,
     ax.set_ylim(0, top * 1.02)
     ax.set_xlabel("Similarity (Pearson r)")
     ax.tick_params(axis="y", labelleft=False, left=False)
-    ax.spines["left"].set_visible(False)    # density has no scale worth reading
+    ax.spines["left"].set_visible(False)    # density axis not shown
     if show_legend:
         ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.87))
     S.head(ax, letter, title)

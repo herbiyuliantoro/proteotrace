@@ -59,8 +59,7 @@ def draw_time(ax, summary: dict, reference: float) -> None:
 def draw_swap(ax, curve: dict) -> None:
     rows = curve["rows"]
     visits = np.asarray([row["n_visits"] for row in rows], dtype=float)
-    # values at the line ends; identity from the legend, so the two
-    # near-zero series do not need long labels that collide
+    # values at line ends; series identified in the legend
     series = [("sensitivity", S.AQUA, "Swapped runs (sensitivity)", None),
               ("flagged_collateral", S.ORANGE, "Other runs of swapped donors", 0.10),
               ("flagged_uninvolved", S.BLUE, "Unaffected runs (false positives)", -0.005)]

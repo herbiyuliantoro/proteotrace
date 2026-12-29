@@ -142,8 +142,7 @@ def make_figure(root: Path, out_dir: Path):
     draw_scatter(ax3, illustration)
     S.head(ax1, "A", None, letter_dx=-26.0)
 
-    # Short arrows just right of panels 1 and 2, in figure coordinates, so they
-    # never run into the axis label of the next panel.
+    # Arrows in figure coordinates, right of panels 1 and 2.
     for left_ax in (ax1, ax2):
         x0 = left_ax.get_position().x1
         y = (left_ax.get_position().y0 + left_ax.get_position().y1) / 2

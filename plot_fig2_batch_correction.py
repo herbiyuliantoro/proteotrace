@@ -4,12 +4,9 @@
 Three columns: run-centred log2 values, after protein scaling, and after
 batch-median subtraction followed by protein scaling.
 
-Raw and corrected scores live on different scales (raw correlations sit near
-0.95 because overall abundance dominates), so a shared raw axis would hide the
-comparison. Every panel is therefore standardised against its own
-different-donor distribution: the null is centred at zero with unit spread, and
-how far the same-donor distribution sits above it is what each step changes.
-This is a per-panel affine map, so it leaves every AUC unchanged.
+Each panel is standardised against its own different-donor distribution
+(centre 0, unit spread), because raw and corrected scores have different
+scales. The map is affine, so AUC is unchanged.
 """
 from __future__ import annotations
 
@@ -47,7 +44,7 @@ def draw(ax, block: dict, letter: str | None, title: str | None, cohort: str | N
     ax.set_xticks([-2, 0, 2, 4])            # inner ticks only: no clash between panels
     ax.set_ylim(0, 0.84)
     ax.tick_params(axis="y", labelleft=False, left=False)
-    ax.spines["left"].set_visible(False)    # density has no scale worth reading
+    ax.spines["left"].set_visible(False)    # density axis not shown
     if cohort:
         ax.set_ylabel(cohort, linespacing=1.6)
     if letter:

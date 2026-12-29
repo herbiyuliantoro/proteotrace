@@ -122,7 +122,7 @@ def metric(table: pd.DataFrame) -> dict[str, object]:
 
 
 def analyze(matrix: pd.DataFrame, metadata: pd.DataFrame) -> tuple[dict[str, object], pd.DataFrame]:
-    # Same preprocessing contract as PXD001064 pilot.
+    # same preprocessing as PXD001064
     positive = matrix.replace(0, np.nan)
     selected = positive.notna().mean(axis=0) >= 0.99
     log_matrix = np.log2(positive.loc[:, selected])

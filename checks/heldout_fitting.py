@@ -11,7 +11,7 @@ from reference_lib import (load_pxd001064, extract_pxd004242, load_pxd004242_met
 
 # ------------------------------------------------------------------ cohorts
 X1, m1 = load_pxd001064()
-m1["unit"] = m1["pair_id"]                     # split by twin pair: twins never straddle
+m1["unit"] = m1["pair_id"]                     # split by twin pair
 X2 = extract_pxd004242()
 meta2 = longitudinal(load_pxd004242_meta())
 rot = meta2[meta2.tech.astype(int) == ((meta2.time.map(TIME_ORDER) - 1) % 4) + 1].copy()
@@ -109,7 +109,7 @@ neg = prim[~prim.same_donor]
 print(f"  within-group cross-plate negatives: same acquisition date n={neg.same_date.sum()} "
       f"median={neg.score[neg.same_date].median():.4f} | different date median={neg.score[~neg.same_date].median():.4f}")
 print(f"  share-date rate: positives={prim.same_date[prim.same_donor].mean():.3f} negatives={neg.same_date.mean():.3f}")
-# can the corrected score still tell which plate group a pair comes from?
+# residual plate-group signal in corrected scores
 dd = P[~P.same_donor & ~P.same_batch]
 print(f"  different-donor cross-plate: within-group median={dd.score[dd.same_group].median():.4f} "
       f"cross-group median={dd.score[~dd.same_group].median():.4f}; "

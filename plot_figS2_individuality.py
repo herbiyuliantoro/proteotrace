@@ -94,8 +94,7 @@ def draw_transfer(ax, root):
 def make_figure(root: Path, out_dir: Path):
     ind = json.loads((root / "data/extension_individuality.json").read_text())
     fig = plt.figure(figsize=(S.WIDTH_2COL, 140 * S.MM))
-    # Panel A carries two-line row labels, so the top row gets a wider left margin;
-    # its letter is offset to sit on the same vertical line as the letter of panel B.
+    # Wider left margin for the two-line row labels of panel A; letters aligned with panel B.
     top = fig.add_gridspec(1, 1, left=0.24, right=0.975, top=0.9, bottom=0.6)
     bot = fig.add_gridspec(1, 2, width_ratios=[1.2, 1.0], wspace=0.32, left=0.085, right=0.975, top=0.44, bottom=0.1)
     draw_weighting(fig.add_subplot(top[0, 0]), ind)

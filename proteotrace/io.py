@@ -14,7 +14,7 @@ def _parse_numbers(values: pd.Series) -> tuple[pd.Series, bool]:
     """Numbers from a column, accepting a decimal comma (`7,04E+12`).
 
     Exports made under a European locale write decimal commas, which plain
-    `to_numeric` turns into NaN without complaint. The comma reading is used
+    `to_numeric` silently turns into NaN. The comma reading is used
     only when no value contains both "." and "," and replacing commas parses
     at least 99% of the previously unparsed values. Returns the parsed
     column and whether the decimal-comma reading was used.
@@ -81,8 +81,7 @@ def read_maxquant(path: Path) -> pd.DataFrame:
     """MaxQuant `proteinGroups.txt`, or a zip containing one.
 
     Uses the `Intensity <run>` columns, and drops the reverse, contaminant
-    and site-only rows that MaxQuant flags, because scoring on them would be
-    scoring on decoys.
+    and site-only rows that MaxQuant flags.
     """
     if path.suffix.lower() == ".zip":
         with zipfile.ZipFile(path) as archive:

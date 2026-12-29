@@ -10,7 +10,7 @@ the method.
 Rules fixed before looking at the results (decided 2026-10-02):
 
 * Primary result = the tool exactly as `proteotrace check` runs it, at its
-  defaults, whatever it shows. Other coverage thresholds are reported as a
+  defaults. Other coverage thresholds are reported as a
   sensitivity analysis only.
 * No batch information is deposited, so the cohort runs in single-batch mode:
   no batch correction, all pairs are scored. This is a stated limitation.

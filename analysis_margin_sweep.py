@@ -5,8 +5,7 @@ Uses the same simulated label exchanges and the same accounting as
 validate_tool.py (Table S3), so the row for the default margin of 0.20
 reproduces Table S3 exactly.
 
-For each margin from 0 to 0.50 in steps of 0.025 we record, averaged over
-repeats:
+For each margin from 0 to 0.50 in steps of 0.025, averaged over repeats:
   detection    fraction of exchanged runs flagged as possible swaps
   false flags  fraction of correctly labeled runs flagged as possible swaps
                (all runs that were not exchanged)
