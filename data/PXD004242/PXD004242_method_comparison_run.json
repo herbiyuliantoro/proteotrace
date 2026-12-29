@@ -1,0 +1,632 @@
+{
+  "settings": {
+    "draws": 50,
+    "pairs": 12,
+    "repeats": 30,
+    "seed": 100,
+    "n_boot": 1000,
+    "matrix": "data/PXD004242/PXD004242_protein_matrix.tsv",
+    "level": "run",
+    "out": "data/PXD004242/PXD004242_method_comparison_run"
+  },
+  "margin_grid": [
+    0.0,
+    0.005,
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03,
+    0.035,
+    0.04,
+    0.045,
+    0.05,
+    0.055,
+    0.06,
+    0.065,
+    0.07,
+    0.075,
+    0.08,
+    0.085,
+    0.09,
+    0.095,
+    0.1,
+    0.105,
+    0.11,
+    0.115,
+    0.12,
+    0.125,
+    0.13,
+    0.135,
+    0.14,
+    0.145,
+    0.15,
+    0.155,
+    0.16,
+    0.165,
+    0.17,
+    0.175,
+    0.18,
+    0.185,
+    0.19,
+    0.195,
+    0.2,
+    0.205,
+    0.21,
+    0.215,
+    0.22,
+    0.225,
+    0.23,
+    0.235,
+    0.24,
+    0.245,
+    0.25,
+    0.255,
+    0.26,
+    0.265,
+    0.27,
+    0.275,
+    0.28,
+    0.285,
+    0.29,
+    0.295,
+    0.3,
+    0.305,
+    0.31,
+    0.315,
+    0.32,
+    0.325,
+    0.33,
+    0.335,
+    0.34,
+    0.345,
+    0.35,
+    0.355,
+    0.36,
+    0.365,
+    0.37,
+    0.375,
+    0.38,
+    0.385,
+    0.39,
+    0.395,
+    0.4,
+    0.405,
+    0.41,
+    0.415,
+    0.42,
+    0.425,
+    0.43,
+    0.435,
+    0.44,
+    0.445,
+    0.45,
+    0.455,
+    0.46,
+    0.465,
+    0.47,
+    0.475,
+    0.48,
+    0.485,
+    0.49,
+    0.495,
+    0.5
+  ],
+  "tuning": {
+    "proteotrace": {
+      "selected_margin": 0.26,
+      "J_at_selected": 0.9295893719806764,
+      "J_at_0.20": 0.8922101449275363
+    },
+    "run_centered": {
+      "selected_margin": 0.015,
+      "J_at_selected": 0.6189613526570047,
+      "J_at_0.20": 0.0
+    },
+    "run_centered_70": {
+      "selected_margin": 0.025,
+      "J_at_selected": 0.6035024154589371,
+      "J_at_0.20": 0.0
+    },
+    "geyer_70": {
+      "selected_margin": 0.125,
+      "J_at_selected": 0.5606280193236716,
+      "J_at_0.20": 0.27155797101449275
+    }
+  },
+  "selections": {},
+  "rotation": {
+    "assignment": {
+      "proteotrace": {
+        "correct": 191,
+        "queries": 252,
+        "unscored": 0
+      },
+      "run_centered": {
+        "correct": 94,
+        "queries": 252,
+        "unscored": 0
+      },
+      "run_centered_70": {
+        "correct": 94,
+        "queries": 252,
+        "unscored": 0
+      },
+      "geyer_70": {
+        "correct": 86,
+        "queries": 252,
+        "unscored": 0,
+        "proteins": 113
+      }
+    },
+    "simulation": {
+      "proteotrace": {
+        "assessable": 1.0,
+        "margin": 0.26,
+        "swap_exchanged": 0.9597222222222223,
+        "swap_uninvolved": 0.008312447786131995,
+        "swap_collateral": 0.012768712768712769,
+        "review_or_swap_exchanged": 1.0,
+        "review_or_swap_uninvolved": 0.22280701754385962,
+        "review_or_swap_collateral": 0.32174145299145296,
+        "top1_exchanged": 1.0,
+        "top1_uninvolved": 0.04204830257461836,
+        "top1_collateral": 0.05896464646464646,
+        "detection_at_0.01": 0.9694444444444443,
+        "detection_at_0.02": 0.976388888888889,
+        "detection_at_0.05": 0.9902777777777777,
+        "detection_at_0.10": 1.0
+      },
+      "run_centered": {
+        "assessable": 1.0,
+        "margin": 0.015,
+        "swap_exchanged": 0.6041666666666666,
+        "swap_uninvolved": 0.032230196703880915,
+        "swap_collateral": 0.06476139601139601,
+        "review_or_swap_exchanged": 1.0,
+        "review_or_swap_uninvolved": 0.8212785752259435,
+        "review_or_swap_collateral": 0.8879063066563067,
+        "top1_exchanged": 0.9986111111111112,
+        "top1_uninvolved": 0.23061821219715956,
+        "top1_collateral": 0.33379629629629626,
+        "detection_at_0.01": 0.31249999999999994,
+        "detection_at_0.02": 0.4055555555555556,
+        "detection_at_0.05": 0.5652777777777778,
+        "detection_at_0.10": 0.7152777777777778
+      },
+      "run_centered_70": {
+        "assessable": 1.0,
+        "margin": 0.025,
+        "swap_exchanged": 0.6902777777777778,
+        "swap_uninvolved": 0.04354446722867774,
+        "swap_collateral": 0.09494625744625744,
+        "review_or_swap_exchanged": 1.0,
+        "review_or_swap_uninvolved": 0.8497341839447103,
+        "review_or_swap_collateral": 0.9085631960631961,
+        "top1_exchanged": 0.9972222222222222,
+        "top1_uninvolved": 0.21170729854940382,
+        "top1_collateral": 0.34821451696451694,
+        "detection_at_0.01": 0.14861111111111114,
+        "detection_at_0.02": 0.24027777777777776,
+        "detection_at_0.05": 0.5222222222222223,
+        "detection_at_0.10": 0.7013888888888888
+      },
+      "geyer_70": {
+        "assessable": 1.0,
+        "margin": 0.125,
+        "swap_exchanged": 0.7291666666666666,
+        "swap_uninvolved": 0.11661730082782713,
+        "swap_collateral": 0.19613927738927742,
+        "review_or_swap_exchanged": 1.0,
+        "review_or_swap_uninvolved": 0.8965235057340322,
+        "review_or_swap_collateral": 0.937799469049469,
+        "top1_exchanged": 0.986111111111111,
+        "top1_uninvolved": 0.2867908407382092,
+        "top1_collateral": 0.41831779331779334,
+        "detection_at_0.01": 0.12222222222222222,
+        "detection_at_0.02": 0.24305555555555552,
+        "detection_at_0.05": 0.5527777777777777,
+        "detection_at_0.10": 0.7375
+      }
+    },
+    "bootstrap": {
+      "swap_run_centered_minus_proteotrace": {
+        "estimate": -0.35555555555555557,
+        "ci95": [
+          -0.41361630898777846,
+          -0.2923864914674134
+        ]
+      },
+      "swap_run_centered_70_minus_proteotrace": {
+        "estimate": -0.26944444444444443,
+        "ci95": [
+          -0.326919626652839,
+          -0.21707390805159274
+        ]
+      },
+      "swap_geyer_70_minus_proteotrace": {
+        "estimate": -0.23055555555555557,
+        "ci95": [
+          -0.29542381162526793,
+          -0.17856660231660232
+        ]
+      },
+      "at05_run_centered_minus_proteotrace": {
+        "estimate": -0.425,
+        "ci95": [
+          -0.49715219421101775,
+          -0.3497994505132372
+        ]
+      },
+      "at05_run_centered_70_minus_proteotrace": {
+        "estimate": -0.46805555555555556,
+        "ci95": [
+          -0.5291666666666667,
+          -0.4102124656079192
+        ]
+      },
+      "at05_geyer_70_minus_proteotrace": {
+        "estimate": -0.4375,
+        "ci95": [
+          -0.48726329620413,
+          -0.38099274549804624
+        ]
+      },
+      "top1_flag_run_centered_minus_proteotrace": {
+        "estimate": -0.001388888888888889,
+        "ci95": [
+          -0.004323078909230231,
+          0.0
+        ]
+      },
+      "top1_flag_run_centered_70_minus_proteotrace": {
+        "estimate": -0.002777777777777778,
+        "ci95": [
+          -0.007072637354920902,
+          0.0
+        ]
+      },
+      "top1_flag_geyer_70_minus_proteotrace": {
+        "estimate": -0.013888888888888888,
+        "ci95": [
+          -0.02455745532619149,
+          -0.005601266932364045
+        ]
+      },
+      "exchanged_runs_assessable_by_all": 720,
+      "exchanged_runs_total": 720
+    }
+  },
+  "random": {
+    "proteotrace__assessable": {
+      "median": 1.0,
+      "q025": 1.0,
+      "q975": 1.0
+    },
+    "proteotrace__margin": {
+      "median": 0.26,
+      "q025": 0.26,
+      "q975": 0.26
+    },
+    "proteotrace__swap_exchanged": {
+      "median": 0.9361111111111111,
+      "q025": 0.9131250000000001,
+      "q975": 0.960173611111111
+    },
+    "proteotrace__swap_uninvolved": {
+      "median": 0.01571542492595124,
+      "q025": 0.006594848864585706,
+      "q975": 0.029425410116199584
+    },
+    "proteotrace__swap_collateral": {
+      "median": 0.04025144981785731,
+      "q025": 0.02274953056203056,
+      "q975": 0.05807307854182853
+    },
+    "proteotrace__review_or_swap_exchanged": {
+      "median": 1.0,
+      "q025": 0.9961458333333333,
+      "q975": 1.0
+    },
+    "proteotrace__review_or_swap_uninvolved": {
+      "median": 0.33229854940381254,
+      "q025": 0.25070531442241967,
+      "q975": 0.4064299479760006
+    },
+    "proteotrace__review_or_swap_collateral": {
+      "median": 0.42125259000258997,
+      "q025": 0.3623002865190365,
+      "q975": 0.49853086149961146
+    },
+    "proteotrace__top1_exchanged": {
+      "median": 0.9986111111111112,
+      "q025": 0.9944444444444446,
+      "q975": 1.0
+    },
+    "proteotrace__top1_uninvolved": {
+      "median": 0.06628977747398798,
+      "q025": 0.039169419761525014,
+      "q975": 0.09745153603706237
+    },
+    "proteotrace__top1_collateral": {
+      "median": 0.0984613765863766,
+      "q025": 0.06927479927479928,
+      "q975": 0.13395766528363326
+    },
+    "proteotrace__detection_at_0.01": {
+      "median": 0.9194444444444445,
+      "q025": 0.8009375,
+      "q975": 0.9660416666666667
+    },
+    "proteotrace__detection_at_0.02": {
+      "median": 0.9569444444444445,
+      "q025": 0.8944791666666667,
+      "q975": 0.9802430555555555
+    },
+    "proteotrace__detection_at_0.05": {
+      "median": 0.9833333333333333,
+      "q025": 0.963125,
+      "q975": 0.9930555555555556
+    },
+    "proteotrace__detection_at_0.10": {
+      "median": 0.9930555555555556,
+      "q025": 0.9805555555555556,
+      "q975": 0.9986111111111112
+    },
+    "proteotrace__assigned_correct": {
+      "median": 180.0,
+      "q025": 161.125,
+      "q975": 197.55
+    },
+    "run_centered__assessable": {
+      "median": 1.0,
+      "q025": 1.0,
+      "q975": 1.0
+    },
+    "run_centered__margin": {
+      "median": 0.015,
+      "q025": 0.015,
+      "q975": 0.015
+    },
+    "run_centered__swap_exchanged": {
+      "median": 0.6041666666666667,
+      "q025": 0.5492361111111111,
+      "q975": 0.6635763888888889
+    },
+    "run_centered__swap_uninvolved": {
+      "median": 0.03185710488342067,
+      "q025": 0.014699960127591704,
+      "q975": 0.06165636629452418
+    },
+    "run_centered__swap_collateral": {
+      "median": 0.07192518130018132,
+      "q025": 0.05201178451178452,
+      "q975": 0.098508806008806
+    },
+    "run_centered__review_or_swap_exchanged": {
+      "median": 1.0,
+      "q025": 0.9936805555555556,
+      "q975": 1.0
+    },
+    "run_centered__review_or_swap_uninvolved": {
+      "median": 0.7885309865573022,
+      "q025": 0.7115825074048759,
+      "q975": 0.8701222279182805
+    },
+    "run_centered__review_or_swap_collateral": {
+      "median": 0.8365667896917898,
+      "q025": 0.7857082847707848,
+      "q975": 0.9220127962315461
+    },
+    "run_centered__top1_exchanged": {
+      "median": 0.9937499999999999,
+      "q025": 0.9838903985507246,
+      "q975": 0.9982986111111111
+    },
+    "run_centered__top1_uninvolved": {
+      "median": 0.1992803979646085,
+      "q025": 0.14618430546062125,
+      "q975": 0.2680276448697501
+    },
+    "run_centered__top1_collateral": {
+      "median": 0.2955727143227143,
+      "q025": 0.23124178483553484,
+      "q975": 0.3965141802641801
+    },
+    "run_centered__detection_at_0.01": {
+      "median": 0.2744867149758454,
+      "q025": 0.16625,
+      "q975": 0.3905555555555556
+    },
+    "run_centered__detection_at_0.02": {
+      "median": 0.3729166666666667,
+      "q025": 0.26086805555555553,
+      "q975": 0.4555555555555556
+    },
+    "run_centered__detection_at_0.05": {
+      "median": 0.5527777777777778,
+      "q025": 0.4267013888888889,
+      "q975": 0.6229861111111112
+    },
+    "run_centered__detection_at_0.10": {
+      "median": 0.6916666666666667,
+      "q025": 0.5811805555555556,
+      "q975": 0.7722222222222223
+    },
+    "run_centered__assigned_correct": {
+      "median": 124.5,
+      "q025": 99.125,
+      "q975": 145.0
+    },
+    "run_centered_70__assessable": {
+      "median": 1.0,
+      "q025": 1.0,
+      "q975": 1.0
+    },
+    "run_centered_70__margin": {
+      "median": 0.025,
+      "q025": 0.025,
+      "q975": 0.025
+    },
+    "run_centered_70__swap_exchanged": {
+      "median": 0.6333333333333335,
+      "q025": 0.5721180555555554,
+      "q975": 0.7010763888888888
+    },
+    "run_centered_70__swap_uninvolved": {
+      "median": 0.04867471709576972,
+      "q025": 0.02641622996886154,
+      "q975": 0.0747460032657401
+    },
+    "run_centered_70__swap_collateral": {
+      "median": 0.09649944962444965,
+      "q025": 0.07343098452473454,
+      "q975": 0.1133472545972546
+    },
+    "run_centered_70__review_or_swap_exchanged": {
+      "median": 1.0,
+      "q025": 0.9986111111111111,
+      "q975": 1.0
+    },
+    "run_centered_70__review_or_swap_uninvolved": {
+      "median": 0.8131075795549481,
+      "q025": 0.7588441748310168,
+      "q975": 0.8693797941824256
+    },
+    "run_centered_70__review_or_swap_collateral": {
+      "median": 0.87313277000777,
+      "q025": 0.8266730607355608,
+      "q975": 0.9112291990416991
+    },
+    "run_centered_70__top1_exchanged": {
+      "median": 0.9916666666666667,
+      "q025": 0.9874999999999999,
+      "q975": 0.9972222222222222
+    },
+    "run_centered_70__top1_uninvolved": {
+      "median": 0.2202513860408597,
+      "q025": 0.17805638325612008,
+      "q975": 0.27630064745196325
+    },
+    "run_centered_70__top1_collateral": {
+      "median": 0.3292637917637918,
+      "q025": 0.2861328428515929,
+      "q975": 0.37100933210308207
+    },
+    "run_centered_70__detection_at_0.01": {
+      "median": 0.14846014492753623,
+      "q025": 0.07083333333333333,
+      "q975": 0.24048611111111104
+    },
+    "run_centered_70__detection_at_0.02": {
+      "median": 0.24027777777777776,
+      "q025": 0.13972222222222222,
+      "q975": 0.33486111111111116
+    },
+    "run_centered_70__detection_at_0.05": {
+      "median": 0.4652777777777778,
+      "q025": 0.32135416666666666,
+      "q975": 0.5677430555555556
+    },
+    "run_centered_70__detection_at_0.10": {
+      "median": 0.6666666666666665,
+      "q025": 0.5750347222222223,
+      "q975": 0.7759027777777777
+    },
+    "run_centered_70__assigned_correct": {
+      "median": 107.0,
+      "q025": 97.225,
+      "q975": 121.32499999999999
+    },
+    "geyer_70__assessable": {
+      "median": 1.0,
+      "q025": 1.0,
+      "q975": 1.0
+    },
+    "geyer_70__margin": {
+      "median": 0.125,
+      "q025": 0.125,
+      "q975": 0.125
+    },
+    "geyer_70__swap_exchanged": {
+      "median": 0.6923611111111111,
+      "q025": 0.6381597222222222,
+      "q975": 0.773576388888889
+    },
+    "geyer_70__swap_uninvolved": {
+      "median": 0.11183261183261184,
+      "q025": 0.08666946722867774,
+      "q975": 0.15254423938634465
+    },
+    "geyer_70__swap_collateral": {
+      "median": 0.1741339678839679,
+      "q025": 0.13716904623154624,
+      "q975": 0.22990756928256925
+    },
+    "geyer_70__review_or_swap_exchanged": {
+      "median": 1.0,
+      "q025": 0.9972222222222222,
+      "q975": 1.0
+    },
+    "geyer_70__review_or_swap_uninvolved": {
+      "median": 0.8566188197767145,
+      "q025": 0.8121566226171489,
+      "q975": 0.9016659071922231
+    },
+    "geyer_70__review_or_swap_collateral": {
+      "median": 0.9043188293188295,
+      "q025": 0.8643697795260293,
+      "q975": 0.9397388144263144
+    },
+    "geyer_70__top1_exchanged": {
+      "median": 0.9888888888888889,
+      "q025": 0.9819444444444444,
+      "q975": 0.9969097222222222
+    },
+    "geyer_70__top1_uninvolved": {
+      "median": 0.3040679349889876,
+      "q025": 0.26189702475886684,
+      "q975": 0.3512818979266347
+    },
+    "geyer_70__top1_collateral": {
+      "median": 0.414836667961668,
+      "q025": 0.3675632122507122,
+      "q975": 0.4567392676767677
+    },
+    "geyer_70__detection_at_0.01": {
+      "median": 0.1645833333333333,
+      "q025": 0.08750000000000001,
+      "q975": 0.249375
+    },
+    "geyer_70__detection_at_0.02": {
+      "median": 0.2555555555555556,
+      "q025": 0.15447916666666667,
+      "q975": 0.3689583333333334
+    },
+    "geyer_70__detection_at_0.05": {
+      "median": 0.4708333333333333,
+      "q025": 0.33645833333333336,
+      "q975": 0.5720486111111112
+    },
+    "geyer_70__detection_at_0.10": {
+      "median": 0.6513888888888888,
+      "q025": 0.5481944444444444,
+      "q975": 0.7590625
+    },
+    "geyer_70__assigned_correct": {
+      "median": 95.0,
+      "q025": 81.0,
+      "q975": 106.0
+    },
+    "geyer_70__proteins": {
+      "median": 116.0,
+      "q025": 111.225,
+      "q975": 122.0
+    },
+    "queries": {
+      "median": 252.0,
+      "q025": 252.0,
+      "q975": 252.0
+    }
+  }
+}

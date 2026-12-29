@@ -1,6 +1,8 @@
 # Large public inputs. These are re-downloadable from PRIDE; see data/README.md.
 data/PXD004242/MaxQuant_Output.zip
 data/PXD062541_report.tsv
+data/PXD021677/proteinGroups_NormalFASTA_LFQ.txt
+data/PXD021677/summary.txt
 
 # Large derived pair tables from local diagnostic runs.
 data/PXD001064_leave_one_batch_out.tsv

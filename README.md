@@ -44,7 +44,7 @@ bootstrap confidence intervals.
 | Data set | Study | Platform / processing | Runs | AUC | Sensitivity at 99% specificity |
 |:--|:--|:--|--:|--:|--:|
 | PXD001064 | Twin plasma | TripleTOF 5600, DIA / OpenSWATH | 231 | 0.971 [0.942, 0.989] | 0.69 [0.51, 0.84] |
-| PXD004242 | Weight-loss plasma | Q Exactive, DDA / MaxQuant | 300 | 0.967 [0.939, 0.984] | 0.66 [0.54, 0.77] |
+| PXD004242 | Weight-loss plasma | Q Exactive HF, DDA / MaxQuant | 300 | 0.967 [0.939, 0.984] | 0.66 [0.54, 0.77] |
 | PXD062541 | Epicatechin supplementation | Orbitrap Exploris 480, DIA / DIA-NN | 56 | 0.892 [0.792, 0.956] | 0.25 [0.07, 0.63] |
 
 PXD062541 was analysed with the default settings, which were fixed before this
@@ -53,9 +53,9 @@ per run, and 133 proteins passing the default coverage filter.
 
 In simulated reciprocal label exchanges, the default settings flagged 69.8% of
 exchanged runs in PXD001064 and 97.6% in PXD004242, and 3.8% and 1.8% of
-assessable runs from donors without exchanges. The PXD004242 simulations use
-the timepoint-rotation run selection, which had a higher AUC than all 200 random
-selections, so these detection rates may be optimistic.
+assessable runs from donors without exchanges. These PXD004242 values use the
+timepoint-rotation run selection; across 200 random run selections, the medians
+were 96.3% detection and 3.6% false flags.
 
 ## Limitations
 
@@ -119,10 +119,14 @@ analyses for PXD004242 and PXD062541 requires the source exports described in
 | Tables S3 and S4 | `validate_tool.py` | |
 | Table S8 | `analysis_panel_size.py` | |
 | Table S9, margin checks | `analysis_margin_sweep.py` | |
+| Table S10 | `analysis_run_selection.py` | |
+| Table S11 | `analysis_possible_swaps.py` | |
+| Table S12 | `extract_pxd021677_matrix.py`, `analysis_method_comparison.py` | |
 | Figure S1, Table S6 | `analysis_pxd062541.py` | `plot_figS1_pxd062541.py` |
 | Figure S2, Table S7 | `analysis_individuality.py` | `plot_figS2_individuality.py` |
 | Figure S3, Table S7 | `extract_peptide_ratios.py`, `analysis_genotype_peptides.py` | `plot_figS3_peptides.py` |
 | Checks of the processing fit and threshold transfer (Supplementary Methods) | `checks/` | |
+| Validation of AUC, ICC and weighted correlation against scikit-learn and statsmodels | `checks/validate_statistics.py` | |
 
 The protein-weighting and peptide analyses followed the plan in
 [`docs/EXTENSION_PLAN.md`](docs/EXTENSION_PLAN.md), which was committed before
@@ -137,7 +141,7 @@ their results were computed.
 | `data/` | Protein matrices, sample metadata and analysis results |
 | `analysis_*.py`, `extract_*.py`, `export_*.py`, `validate_tool.py` | Analyses reported in the paper |
 | `plot_*.py`, `figure_data.py`, `proteotrace_style.py` | Figure code |
-| `checks/` | Checks of the processing fit and threshold transfer |
+| `checks/` | Checks of the processing fit, threshold transfer and statistical routines |
 | `figures/` | Main and supplementary figures (PDF and PNG) |
 | `docs/` | Tutorial and the extension analysis plan |
 

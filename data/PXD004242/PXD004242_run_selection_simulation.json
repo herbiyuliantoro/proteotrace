@@ -1,0 +1,248 @@
+{
+  "settings": {
+    "draws": 200,
+    "pairs": 12,
+    "repeats": 30,
+    "seed": 100,
+    "visit_repeats": 10,
+    "visit_seed": 20261002,
+    "margin": 0.2,
+    "out": "data/PXD004242/PXD004242_run_selection_simulation"
+  },
+  "rotation": {
+    "proteins": 148,
+    "clean_ok": 243,
+    "clean_review": 52,
+    "clean_swap_suspected": 5,
+    "clean_no_reference": 0,
+    "clean_unscorable": 0,
+    "sensitivity": 0.976388888888889,
+    "flagged_uninvolved": 0.01813245234297866,
+    "flagged_collateral": 0.04713480963480964,
+    "flagged_any_unplanted": 0.03321256038647343,
+    "visits2_sensitivity": 0.6186447838965001,
+    "visits2_flagged_uninvolved": 0.01869775541795666,
+    "visits2_flagged_collateral": 0.6875357365746382,
+    "visits3_sensitivity": 0.827536231884058,
+    "visits3_flagged_uninvolved": 0.022807017543859647,
+    "visits3_flagged_collateral": 0.4660326086956522,
+    "visits4_sensitivity": 0.8875,
+    "visits4_flagged_uninvolved": 0.02631578947368421,
+    "visits4_flagged_collateral": 0.22916666666666666,
+    "visits5_sensitivity": 0.9333333333333333,
+    "visits5_flagged_uninvolved": 0.02,
+    "visits5_flagged_collateral": 0.11041666666666665,
+    "visits6_sensitivity": 0.9625000000000001,
+    "visits6_flagged_uninvolved": 0.018421052631578946,
+    "visits6_flagged_collateral": 0.06916666666666667,
+    "visits7_sensitivity": 0.9875000000000002,
+    "visits7_flagged_uninvolved": 0.019047619047619046,
+    "visits7_flagged_collateral": 0.05694444444444444
+  },
+  "random": {
+    "proteins": {
+      "median": 147.0,
+      "q025": 144.0,
+      "q975": 151.0,
+      "min": 141.0,
+      "max": 153.0
+    },
+    "clean_ok": {
+      "median": 209.0,
+      "q025": 191.0,
+      "q975": 232.025,
+      "min": 185.0,
+      "max": 243.0
+    },
+    "clean_review": {
+      "median": 79.0,
+      "q025": 58.95,
+      "q975": 96.025,
+      "min": 50.0,
+      "max": 103.0
+    },
+    "clean_swap_suspected": {
+      "median": 11.0,
+      "q025": 6.0,
+      "q975": 18.0,
+      "min": 5.0,
+      "max": 21.0
+    },
+    "clean_no_reference": {
+      "median": 0.0,
+      "q025": 0.0,
+      "q975": 0.0,
+      "min": 0.0,
+      "max": 7.0
+    },
+    "clean_unscorable": {
+      "median": 0.0,
+      "q025": 0.0,
+      "q975": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "sensitivity": {
+      "median": 0.9625,
+      "q025": 0.938888888888889,
+      "q975": 0.9833333333333335,
+      "min": 0.9291666666666666,
+      "max": 0.9875000000000002
+    },
+    "flagged_uninvolved": {
+      "median": 0.035990544543176115,
+      "q025": 0.016590576820839975,
+      "q975": 0.06240117338801549,
+      "min": 0.013837624363940152,
+      "max": 0.0699267107161844
+    },
+    "flagged_collateral": {
+      "median": 0.0880989380989381,
+      "q025": 0.06428317631442632,
+      "q975": 0.11888034997409995,
+      "min": 0.058066239316239325,
+      "max": 0.12693764568764568
+    },
+    "flagged_any_unplanted": {
+      "median": 0.06298309178743963,
+      "q025": 0.04323671497584541,
+      "q975": 0.08622584541062803,
+      "min": 0.03707729468599034,
+      "max": 0.09891304347826088
+    },
+    "visits2_sensitivity": {
+      "median": 0.5889661179463811,
+      "q025": 0.5074461291095385,
+      "q975": 0.6444350554416344,
+      "min": 0.4188280359990886,
+      "max": 0.6683430668918285
+    },
+    "visits2_flagged_uninvolved": {
+      "median": 0.03848748473748473,
+      "q025": 0.01789508928571428,
+      "q975": 0.06681412857975358,
+      "min": 0.007179487179487179,
+      "max": 0.0764973425267543
+    },
+    "visits2_flagged_collateral": {
+      "median": 0.6774064784189802,
+      "q025": 0.6053093379895819,
+      "q975": 0.7333725763830254,
+      "min": 0.5824430561698364,
+      "max": 0.7614412161625784
+    },
+    "visits3_sensitivity": {
+      "median": 0.7769113495200453,
+      "q025": 0.7116170614282742,
+      "q975": 0.8356209415584415,
+      "min": 0.6984189723320158,
+      "max": 0.855566534914361
+    },
+    "visits3_flagged_uninvolved": {
+      "median": 0.03858717463593624,
+      "q025": 0.02034021686159844,
+      "q975": 0.06087683465198947,
+      "min": 0.009270725834193326,
+      "max": 0.06949532737071437
+    },
+    "visits3_flagged_collateral": {
+      "median": 0.4524050677583286,
+      "q025": 0.4002229790137399,
+      "q975": 0.5034008034537927,
+      "min": 0.38979696028609073,
+      "max": 0.5257740447957839
+    },
+    "visits4_sensitivity": {
+      "median": 0.8644021739130434,
+      "q025": 0.8106702898550724,
+      "q975": 0.9076132246376811,
+      "min": 0.7902550348202523,
+      "max": 0.9220191040843216
+    },
+    "visits4_flagged_uninvolved": {
+      "median": 0.045155551255589954,
+      "q025": 0.028934576023391813,
+      "q975": 0.0683466632266942,
+      "min": 0.024049707602339182,
+      "max": 0.07704678362573099
+    },
+    "visits4_flagged_collateral": {
+      "median": 0.2651899429073342,
+      "q025": 0.2232899648660518,
+      "q975": 0.3140187198067633,
+      "min": 0.2083937198067633,
+      "max": 0.3327294685990338
+    },
+    "visits5_sensitivity": {
+      "median": 0.9166666666666667,
+      "q025": 0.8737228260869566,
+      "q975": 0.9538134057971016,
+      "min": 0.857427536231884,
+      "max": 0.9708333333333334
+    },
+    "visits5_flagged_uninvolved": {
+      "median": 0.03482456140350877,
+      "q025": 0.02110964912280702,
+      "q975": 0.054057017543859644,
+      "min": 0.011578947368421053,
+      "max": 0.06421052631578948
+    },
+    "visits5_flagged_collateral": {
+      "median": 0.15625,
+      "q025": 0.12172780797101448,
+      "q975": 0.19785439311594205,
+      "min": 0.10208333333333333,
+      "max": 0.22291666666666665
+    },
+    "visits6_sensitivity": {
+      "median": 0.95,
+      "q025": 0.9083288043478261,
+      "q975": 0.975,
+      "min": 0.8958333333333334,
+      "max": 0.9875
+    },
+    "visits6_flagged_uninvolved": {
+      "median": 0.03771929824561403,
+      "q025": 0.021030701754385966,
+      "q975": 0.06320175438596493,
+      "min": 0.017543859649122806,
+      "max": 0.0763157894736842
+    },
+    "visits6_flagged_collateral": {
+      "median": 0.1125,
+      "q025": 0.08166666666666668,
+      "q975": 0.15085416666666668,
+      "min": 0.065,
+      "max": 0.16583333333333333
+    },
+    "visits7_sensitivity": {
+      "median": 0.9625,
+      "q025": 0.9250000000000002,
+      "q975": 0.9876041666666668,
+      "min": 0.9,
+      "max": 0.9916666666666668
+    },
+    "visits7_flagged_uninvolved": {
+      "median": 0.03968253968253967,
+      "q025": 0.019047619047619046,
+      "q975": 0.0667063492063492,
+      "min": 0.01111111111111111,
+      "max": 0.08333333333333333
+    },
+    "visits7_flagged_collateral": {
+      "median": 0.09375,
+      "q025": 0.061111111111111116,
+      "q975": 0.12848958333333335,
+      "min": 0.04861111111111111,
+      "max": 0.14930555555555555
+    }
+  },
+  "random_selections_at_or_above_rotation": {
+    "sensitivity": 22,
+    "flagged_uninvolved": 193,
+    "flagged_collateral": 200,
+    "flagged_any_unplanted": 200,
+    "clean_swap_suspected": 200
+  },
+  "interpretation": "Medians and 2.5-97.5% ranges over random run selections describe variation due to run selection, not confidence intervals."
+}

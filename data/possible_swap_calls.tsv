@@ -1,0 +1,17 @@
+data_set	run	claimed_donor	batch	n_reference_runs	score_to_claimed_donor	best_other_donor	score_to_best_other	margin	note
+PXD001064	yanliu_L130104_018_SW	Twin pair-18-A	130104	1	0.190	Twin pair-18-B	0.452	-0.262	visit 1; claimed donor DZ twin; best other donor is co-twin
+PXD001064	yanliu_L130104_027_SW	Twin pair-29-A	130104	1	0.242	Twin pair-44-B	0.480	-0.238	visit 1; claimed donor DZ twin; best other donor is unrelated
+PXD001064	yanliu_L130109_027_SW	Twin pair-41-B	130109	1	0.037	Twin pair-41-A	0.370	-0.333	visit 2; claimed donor DZ twin; best other donor is co-twin
+PXD001064	yanliu_L130211_009_SW	Twin pair-12-A	130211	1	0.167	Twin pair-44-B	0.425	-0.258	visit 1; claimed donor DZ twin; best other donor is unrelated
+PXD001064	yanliu_L130220_003_SW	Twin pair-41-B	130220	1	0.037	Twin pair-53-B	0.473	-0.436	visit 1; claimed donor DZ twin; best other donor is unrelated
+PXD001064	yanliu_L130220_015_SW	Twin pair-28-A	130220	1	0.200	Twin pair-28-B	0.422	-0.221	visit 1; claimed donor MZ twin; best other donor is co-twin
+PXD001064	yanliu_L130313_029_SW	Twin pair-49-B	130313	1	0.142	Twin pair-10-B	0.343	-0.201	visit 1; claimed donor MZ twin; best other donor is unrelated
+PXD004242	1B_11_1	11	1B	5	0.124	23	0.358	-0.234	sample participant:11|time:-8W; time -8W; technical replicate 1
+PXD004242	2B_21_6	21	2B	5	0.205	6	0.483	-0.278	sample participant:21|time:39W; time 39W; technical replicate 2
+PXD004242	2C_21_7	21	2C	5	0.198	58	0.416	-0.218	sample participant:21|time:52W; time 52W; technical replicate 3
+PXD004242	3D_39_4	39	3D	6	0.014	52	0.390	-0.376	sample participant:39|time:13W; time 13W; technical replicate 4
+PXD004242	1B_07_1	7	1B	5	0.168	38	0.390	-0.222	sample participant:7|time:-8W; time -8W; technical replicate 1
+PXD062541	W12_B	W12	single_batch	1	0.096	W4	0.303	-0.207	visit B
+PXD062541	W2_A	W2	single_batch	1	-0.037	W1	0.272	-0.310	visit A
+PXD062541	W6_A	W6	single_batch	1	0.121	M3	0.375	-0.254	visit A
+PXD062541	WB_1	W1	single_batch	1	0.019	W6	0.277	-0.258	visit B
