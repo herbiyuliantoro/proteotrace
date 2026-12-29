@@ -11,8 +11,7 @@ no smaller than 4.5 pt in Helvetica or Arial, lines no thinner than 0.5 pt,
 colour art at least 300 dpi. `save()` checks these before writing anything.
 
 Type          Arial (registered from the Windows font directory under WSL),
-              8 pt base. Nothing in a main figure is set below 7.5 pt: any
-              explanation that would need smaller type belongs in the caption.
+              8 pt base, minimum 7.5 pt in main figures.
 Widths        `WIDTH_1COL` 84 mm (238 pt), `WIDTH_2COL` 176 mm (499 pt).
 Axes          Black left and bottom spines, outward ticks, no grid.
 Colour        Three categorical hues chosen to remain distinguishable with
@@ -46,7 +45,7 @@ WIDTH_2COL = 176 * MM         # JPR double column: 300-504 pt
 MAX_DEPTH_PT = 660            # JPR maximum depth, caption included
 MIN_FONT_PT = 4.5             # JPR minimum lettering
 MIN_LINE_PT = 0.5             # JPR minimum line weight
-MIN_MARGIN_MM = 1.5           # house rule: nothing closer to the edge than this
+MIN_MARGIN_MM = 1.5           # minimum distance of content from the edge
 
 # -------------------------------------------------------------------- colour
 BLUE = "#2a78d6"     # categorical slot 1
@@ -63,7 +62,10 @@ SEQ_BLUE = "#eef4fc", "#2a78d6"  # light -> dark, single hue
 
 
 def _register_arial() -> str:
-    """Register Arial from the Windows font directory; fall back if absent."""
+    """Register Arial from the Windows font directory; fall back if absent.
+
+    Fallback: Liberation Sans (Arial metrics), then DejaVu Sans.
+    """
     candidates = [
         "/mnt/c/Windows/Fonts/arial.ttf",
         "/mnt/c/Windows/Fonts/arialbd.ttf",
@@ -75,7 +77,10 @@ def _register_arial() -> str:
         if Path(path).exists():
             fm.fontManager.addfont(path)
             found = True
-    return "Arial" if found else "DejaVu Sans"
+    if found:
+        return "Arial"
+    installed = {f.name for f in fm.fontManager.ttflist}
+    return "Liberation Sans" if "Liberation Sans" in installed else "DejaVu Sans"
 
 
 def apply(base: float = 8.0) -> str:
@@ -134,8 +139,8 @@ def apply(base: float = 8.0) -> str:
 def _offset(ax, dx_pt: float, dy_pt: float):
     """Transform anchored at the axes top-left, displaced in typographic points.
 
-    Offsets in points keep the header block identically spaced whatever the
-    panel height is; fractions of the axes do not.
+    Offsets in points keep the header block identically spaced for any
+    panel height; fractions of the axes do not.
     """
     return ax.transAxes + ScaledTranslation(
         dx_pt / 72.0, dy_pt / 72.0, ax.figure.dpi_scale_trans)
@@ -154,8 +159,7 @@ def head(ax, letter: str | None, title: str | None = None,
         ax.text(0, 1, title, transform=_offset(ax, 0.0, 9.0), fontsize=9,
                 fontweight="bold", color=INK, va="baseline", ha="left")
     if sub:
-        # Retained for compatibility. The main figures carry no subtitle line:
-        # design facts and interval definitions belong in the caption.
+        # kept for compatibility; main figures use no subtitle
         ax.text(0, 1, sub, transform=_offset(ax, 0.0, 6.0), fontsize=7,
                 color=MUTED, va="baseline", ha="left")
 
@@ -202,8 +206,7 @@ def check_journal(fig) -> None:
     if thin:
         raise ValueError(f"{len(thin)} line(s) thinner than {MIN_LINE_PT} pt")
 
-    # Rendered margins: nothing may come closer to the edge than MIN_MARGIN_MM,
-    # or the figure reads as cut off and may be clipped in production.
+    # rendered content must stay MIN_MARGIN_MM from the figure edge
     dpi = 200
     fig.set_dpi(dpi)
     fig.canvas.draw()
